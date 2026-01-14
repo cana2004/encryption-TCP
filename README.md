@@ -7,7 +7,6 @@ This project implements a **secure TCP-based Client–Server application** that 
 
 The architecture is designed to reflect **real-world secure communication systems**, combining performance, security, and modularity.
 
----
 
 ### System Architecture
 
@@ -29,9 +28,8 @@ The application is divided into two main components:
 
 A shared helper class, **`CryptoHelper`**, encapsulates all cryptographic operations, improving code clarity and reusability.
 
----
 
-### Cryptographic Implementation (Code Analysis)
+## Cryptographic Implementation (Code Analysis)
 
 ####  RSA Key Exchange
 
@@ -46,7 +44,6 @@ writer.WriteLine($"PUBKEY|{clientId}|{rsa.ToXmlString(false)}");
 **Analysis:**
 This approach enables secure identity representation and allows encrypted communication without exposing private keys. While simple, it effectively demonstrates asymmetric key distribution over TCP.
 
----
 
 #### Digitally Signed Broadcast Messages
 
@@ -65,7 +62,7 @@ On the client side, the signature is verified using the sender’s public key.
 **Analysis:**
 This ensures that messages are not altered in transit and confirms the sender’s identity. It mirrors real-world systems where integrity is required without full encryption.
 
----
+
 
 ####  Encrypted Private Messaging
 
@@ -80,7 +77,6 @@ The receiver decrypts the message using their private key.
 **Analysis:**
 This guarantees **confidentiality**, ensuring that only the intended recipient can read the message. RSA is used only for small payloads, respecting its computational limitations.
 
----
 
 #### Secure File Transfer with AES
 
@@ -98,7 +94,6 @@ This hybrid approach reflects industry standards:
 * **RSA** securely exchanges the symmetric key
   Only the intended client can decrypt and access the file.
 
----
 
 ###  Client Management
 
@@ -111,7 +106,6 @@ GETCLIENTS
 **Analysis:**
 This enables secure peer-to-peer encrypted communication while keeping key management centralized at the server.
 
----
 
 ### Security & Design Considerations
 
@@ -120,12 +114,7 @@ This enables secure peer-to-peer encrypted communication while keeping key manag
 * Modular design (`CryptoHelper`) improves maintainability
 * TCP ensures reliable, ordered data transmission
 
----
-
-### Conclusion
-
 This project demonstrates a **practical and well-structured implementation of secure network communication**. By combining **RSA, AES, digital signatures, compression, and TCP networking**, it provides a realistic foundation for secure messaging and file-sharing systems used in modern applications.
 
----
 <img width="975" height="419" alt="image" src="https://github.com/user-attachments/assets/5a7a7464-3059-4fb6-9cd2-ffbd9e45208f" />
 
